@@ -45,6 +45,8 @@ def is_valid(root: BNode | None, lo: float = float("-inf"), hi: float = float("i
     return is_valid(root.left, lo, root.val) and is_valid(root.right, root.val, hi)
 ```
 
+이 트랙은 Hard 없이 Easy·Medium만 있는 작은 트랙이다.
+
 ### 비유
 
 **스무고개 숫자 맞히기**다. "이것보다 작아?"라는 질문 한 번에 후보가 한쪽으로 몰린다. Binary Search 트랙의 이분 탐색을 나무 모양으로 저장해 둔 것이라고 보면 된다.

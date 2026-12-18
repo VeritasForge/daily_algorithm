@@ -74,6 +74,50 @@
 
 ## 10. Graph + Heap (최단 경로·최소 신장 트리)
 
+### 개념 요약: 가중치가 있는 그래프
+
+12 Graph의 BFS는 간선마다 비용이 같을 때만 최단 거리를 준다. 간선마다 비용(가중치)이 다르면 BFS의 큐를 **최소 힙**으로 바꾼다.
+
+- **최단 경로(Dijkstra)**: 지금까지 알려진 거리가 가장 짧은 노드를 힙에서 꺼내 확정하고, 그 이웃의 거리를 줄일 수 있으면 줄여서 힙에 넣는다. 가중치가 음수면 쓸 수 없다. O(E log V).
+- **최소 신장 트리(MST, Minimum Spanning Tree)**: 모든 노드를 가장 싼 비용으로 잇는 간선 집합. **Prim**은 이미 이은 덩어리에서 가장 싼 간선을 힙으로 골라 하나씩 붙인다. **Kruskal**은 간선을 비용순으로 정렬해 12 Graph의 Union-Find로 사이클이 안 생기는 것만 고른다.
+- 신호: "가장 적은 비용/시간으로 도착", "모든 지점을 최소 비용으로 연결", "경로의 최대 높이 차를 최소로" → 힙 + 그래프
+
+```python
+import heapq
+
+
+def dijkstra(graph: dict[int, list[tuple[int, int]]], src: int, n: int) -> list[float]:
+    dist = [float("inf")] * n
+    dist[src] = 0
+    heap = [(0, src)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist[u]:
+            continue                       # 이미 더 짧은 거리로 확정된 노드 (낡은 항목)
+        for v, w in graph.get(u, []):
+            if d + w < dist[v]:
+                dist[v] = d + w
+                heapq.heappush(heap, (dist[v], v))
+    return dist
+
+
+def prim(n: int, cost) -> int:
+    """노드 0..n-1을 잇는 최소 비용. cost(i, j)는 두 노드를 잇는 비용."""
+    seen = [False] * n
+    heap = [(0, 0)]
+    total = 0
+    while heap:
+        c, u = heapq.heappop(heap)
+        if seen[u]:
+            continue
+        seen[u] = True
+        total += c
+        for v in range(n):
+            if not seen[v]:
+                heapq.heappush(heap, (cost(u, v), v))
+    return total
+```
+
 | 상태 | 번호 | 제목 | 레벨 | Grind | 재도전 | 메모 |
 |---|---|---|---|---|---|---|
 | ⬜ | 743 | [Network Delay Time](https://leetcode.com/problems/network-delay-time/) | Medium |  |  |  |
