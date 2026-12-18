@@ -1,8 +1,8 @@
 # 자료구조·알고리즘 커리큘럼
 
 AI 없이 자료구조·알고리즘을 직접 짜는 힘을 되찾고, Grind 169 전부를 스스로 풀 수 있게 되는 것이 목표다.
-주제별로 쉬운 문제부터 차례로 쌓은 뒤(1단계), 주제를 섞은 문제로 넘어간다(2·3단계).
-**완료 조건**: Grind 169(무료 157개 + 유료 12개 대신 넣은 무료 문제 12개, 표의 `G`) 전부를 힌트 없이 한 번 이상 성공.
+주제별로 쉬운 문제부터 차례로 쌓은 뒤(1단계), 주제를 섞은 문제로 넘어가고(2단계), 마지막에 처음 보는 문제로 실력을 확인한다(3단계).
+**완료 조건**: Grind 169(무료 157개 + 유료 12개 대신 넣은 무료 문제 12개, 표의 `G`) 전부와 30 마무리의 처음 보는 50문제 전부를 힌트 없이 한 번 이상 성공.
 
 ## 순서
 
@@ -49,4 +49,4 @@ grep -hE '^\| (✅|🔁) .*\| G \|' docs/curriculum/*.md | sort -u | wc -l
 
 ## 참고한 커리큘럼
 
-[NeetCode Roadmap](https://neetcode.io/roadmap) (트랙 선행 관계) · [Tech Interview Handbook](https://techinterviewhandbook.org/algorithms/introduction) (주제 구성) · [Grind 169](https://www.techinterviewhandbook.org/grind75?mode=all) · [Sean Prashad LeetCode Patterns](https://github.com/seanprashad/leetcode-patterns) (같은 패턴을 묶어 반복하는 원칙)
+[NeetCode Roadmap](https://neetcode.io/roadmap) (트랙 선행 관계) · [Tech Interview Handbook](https://techinterviewhandbook.org/algorithms/introduction) (주제 구성) · [Grind 169](https://www.techinterviewhandbook.org/grind75?mode=all) · [LeetCode Top Interview 150](https://leetcode.com/studyplan/top-interview-150/) · [LeetCode 75](https://leetcode.com/studyplan/leetcode-75/) · [LeetCode Top 100 Liked](https://leetcode.com/studyplan/top-100-liked/) · [NeetCode 250](https://neetcode.io/practice) (3단계 문제) · [Sean Prashad LeetCode Patterns](https://github.com/seanprashad/leetcode-patterns) (같은 패턴을 묶어 반복하는 원칙)
