@@ -71,5 +71,6 @@ def middle(head: Node | None) -> Node | None:
 | ⬜ | 92 | [Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/) | Medium 예비 |  |  |  |
 | ⬜ | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium 예비 |  |  |  |
 | ⬜ | 86 | [Partition List](https://leetcode.com/problems/partition-list/) | Medium 예비 |  |  |  |
+| ⬜ | 1472 | [Design Browser History](https://leetcode.com/problems/design-browser-history/) | Medium 예비 |  |  |  |
 | ⬜ | 25 | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Hard | G |  |  |
 | ⬜ | 1206 | [Design Skiplist](https://leetcode.com/problems/design-skiplist/) | Hard |  |  |  |
