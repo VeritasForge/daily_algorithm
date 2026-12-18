@@ -1,6 +1,6 @@
 ---
 name: go
-description: LeetCode 문제 스캐폴딩 (소스 + 테스트 파일 생성)
+description: LeetCode 문제 스캐폴딩 (소스 + 테스트 파일 생성). 이미 푼 문제면 재도전용으로 소스만 빈 함수로 되돌림
 argument-hint: <leetcode-url>
 allowed-tools: Bash, Read, Write, Glob
 disable-model-invocation: true
@@ -34,6 +34,18 @@ curl -s -X POST "https://leetcode.com/graphql" \
 - `difficulty`: 난이도 (Easy/Medium/Hard)
 - `content`: 문제 설명 (HTML → 텍스트로 변환)
 - `codeSnippets`: `langSlug == "python3"`인 항목에서 함수 시그니처 추출
+
+### Step 2.5: 재도전 모드 판별
+
+기존 파일명은 제목 철자와 다를 수 있으므로(예: 실제 파일 `merge_two_sorted_list_21.py`, 제목으로 만들면 `merge_two_sorted_lists_21.py`) **번호로 찾는다**. Glob으로 `src/leetcode/*_{questionId}.py`를 찾는다.
+
+- **없으면** 새 문제다. Step 3~5를 그대로 진행한다.
+- **있으면** 재도전 모드다. 커리큘럼(`docs/curriculum/`)에서 예전 풀이를 보지 않고 다시 푸는 문제이므로 아래만 하고 끝낸다. Step 5(테스트 생성)는 하지 않는다.
+  1. 테스트 파일 `test/leetcode/test_*_{questionId}.py`는 **건드리지 않는다**. 읽기만 해서 `from src.leetcode.<모듈> import ...`로 불러오는 이름을 확인한다.
+  2. 찾은 기존 소스 파일을 **그 파일명 그대로** 덮어쓴다. 새 파일명을 만들지 않는다. 내용은 Step 3~4와 같은 형식(문제 설명 docstring + 진입 함수/클래스 본문 `raise NotImplementedError`)이되, 진입 함수·클래스 이름은 테스트가 불러오는 이름을 따른다. 예전 변형 풀이 함수(`way1`, `_dfs` 등)는 남기지 않는다.
+  3. 테스트가 불러오는 이름 중 새 소스에 없는 것(예: `ListNode`)은 예전 파일의 해당 import 문이나 정의를 그대로 남긴다.
+  4. `uv run pytest test/leetcode/test_<...>_{questionId}.py`를 실행해 import 오류 없이 `NotImplementedError`로 실패하는지 확인한다. import 오류가 나면 3번을 다시 본다.
+  5. 예전 풀이 내용을 출력하거나 설명하지 않는다. "재도전 준비 완료: 다 풀면 `git diff`로 예전 풀이와 비교할 수 있다"고만 알린다.
 
 ### Step 3: 함수 시그니처 변환
 
